@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176B45">
+  <title>FOODBRIDGE | Fighting Hunger Together</title>
+  <meta name="description" content="Community-powered food assistance transparent through Solana Devnet.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="FOODBRIDGE home">
+        <img src="assets/logo.svg" alt="" width="44" height="44">
+        <span>FOODBRIDGE</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#campaigns">Campaigns</a>
+        <a href="#skills-work">Skills &amp; Work</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#impact">Impact</a>
+        <button id="wallet-button" class="button button-primary" type="button">Connect wallet</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Technology with a Human Purpose</p>
+          <h1>Fighting Hunger. One Community at a Time.</h1>
+          <p class="hero-copy">FOODBRIDGE connects people willing to help with community food-support initiatives, making contributions and campaign progress more transparent through Solana.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#campaigns">Explore Campaigns</a>
+            <button class="button button-secondary" type="button" data-open-create>Start a Campaign</button>
+          </div>
+          <p class="network-note"><span class="status-dot"></span> Prototype network: <strong>Solana Devnet</strong></p>
+        </div>
+        <div class="hero-card" aria-label="Community food support illustration">
+          <div class="hero-card-icon" aria-hidden="true">♡</div>
+          <h2>Community support, visibly coordinated</h2>
+          <p>On-chain records help communities share contribution and distribution updates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="mission-heading">
+      <div class="container two-column">
+        <div><p class="eyebrow">Our mission</p><h2 id="mission-heading">Make local food support easier to coordinate and understand.</h2></div>
+        <div>
+          <p>Food insecurity is often addressed by trusted local groups. FOODBRIDGE gives those groups a simple way to publish campaigns, receive test contributions and report packages distributed.</p>
+          <p class="muted">This is a social-impact prototype. It does not verify the physical delivery of aid or provide financial escrow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="campaigns" aria-labelledby="campaign-heading">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Current initiatives</p><h2 id="campaign-heading">Featured campaigns</h2></div>
+          <button class="button button-secondary" type="button" data-open-create>Start a Campaign</button>
+        </div>
+        <div id="campaign-grid" class="campaign-grid" aria-live="polite"></div>
+        <div id="blockchain-status" class="notice" role="status"></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills-work" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-heading skills-heading">
+          <div>
+            <p class="eyebrow">Opportunity and dignity</p>
+            <h2 id="skills-heading">Skills &amp; Work</h2>
+            <p class="section-intro">Offer your skills or find people in the community who are looking for paid work. From practical day labour to specialist skills, everyone has something valuable to contribute.</p>
+          </div>
+        </div>
+        <div class="work-tabs" role="tablist" aria-label="Skills and work options">
+          <button class="work-tab active" id="browse-workers-tab" type="button" role="tab" aria-selected="true" aria-controls="browse-workers-panel">Find workers</button>
+          <button class="work-tab" id="offer-skills-tab" type="button" role="tab" aria-selected="false" aria-controls="offer-skills-panel" tabindex="-1">Offer your skills</button>
+        </div>
+        <div id="browse-workers-panel" class="work-panel" role="tabpanel" aria-labelledby="browse-workers-tab">
+          <div class="work-intro">
+            <div><h3>People ready to work</h3><p>Browse community profiles. Contact details are shown only when a person chooses to provide them.</p></div>
+            <button class="button button-primary" type="button" data-select-work-tab="offer-skills-tab">Add your profile</button>
+          </div>
+          <div id="worker-created" class="transaction-review" role="status" hidden></div>
+          <div id="worker-list" class="worker-grid" aria-live="polite"></div>
+          <p id="worker-empty" class="empty-state">No worker profiles have been added in this browser session yet. Be the first to share your skills.</p>
+          <p class="notice">Profiles are stored in the FOODBRIDGE backend and shown to visitors. They are not verified; arrange work safely and do not send money to secure a job. Save the private removal key shown once when you submit a profile.</p>
+        </div>
+        <div id="offer-skills-panel" class="work-panel" role="tabpanel" aria-labelledby="offer-skills-tab" hidden>
+          <div class="work-form-wrap">
+            <div>
+              <h3>Your skills can open doors</h3>
+              <p>Tell local employers what work you can do, where you can work and what experience you bring. You do not need to be formally certified to share practical skills.</p>
+              <p class="form-warning">Your profile will be visible to visitors. Do not include your home address, financial details, identity documents or other sensitive information. Contact details are optional and shown only with your consent.</p>
+            </div>
+            <form id="worker-form" class="worker-form">
+              <div id="worker-errors" class="form-errors" role="alert"></div>
+              <label>Name to display (first name or nickname)<input name="displayName" maxlength="40" required></label>
+              <label>What kind of work are you looking for?
+                <select name="workType" required>
+                  <option value="">Choose one</option>
+                  <option value="Manual labour">Manual labour</option>
+                  <option value="Skilled work">Skilled work</option>
+                  <option value="Either manual or skilled work">Either manual or skilled work</option>
+                </select>
+              </label>
+              <label>Skills or services<input name="skills" maxlength="100" placeholder="e.g. cleaning, tailoring, repairs" required></label>
+              <label>Experience<textarea name="experience" maxlength="240" placeholder="Describe relevant experience or the work you can do" required></textarea></label>
+              <label>Preferred work or availability<input name="availability" maxlength="100" placeholder="e.g. daily work, weekend jobs" required></label>
+              <label>Community or area<input name="location" maxlength="40" placeholder="e.g. Bosso, Minna" required></label>
+              <label>WhatsApp or phone (optional)<input name="contact" type="tel" maxlength="20" placeholder="+234..."></label>
+              <label class="consent-label"><input name="contactConsent" type="checkbox"> I agree to display this contact number on this page for potential employers.</label>
+              <button class="button button-primary button-full" type="submit">Preview my work profile</button>
+              <p class="form-footnote">Your profile is saved in the FOODBRIDGE database. You receive a one-time removal key after creating it. Never share that key.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">How it works</p><h2 id="how-heading">Three simple steps</h2></div></div>
+        <div class="steps">
+          <article class="step"><span>01</span><h3>Organisers create</h3><p>Trusted community groups publish a campaign and a designated treasury wallet.</p></article>
+          <article class="step"><span>02</span><h3>Communities contribute</h3><p>Donors review and approve test SOL transfers using a Solana Devnet wallet.</p></article>
+          <article class="step"><span>03</span><h3>Progress is reported</h3><p>Creators record food packages distributed; updates remain clearly self-reported.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" aria-labelledby="transparency-heading">
+      <div class="container two-column">
+        <div><p class="eyebrow eyebrow-light">Transparency</p><h2 id="transparency-heading">Clear records, honest limitations.</h2></div>
+        <p>On-chain campaign and transaction data can make activity easier to inspect. The system does not itself confirm real-world delivery, identity, eligibility or spending. Independent verification is essential for a future pilot.</p>
+      </div>
+    </section>
+
+    <section class="section" id="impact" aria-labelledby="impact-heading">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Impact dashboard</p><h2 id="impact-heading">Community overview</h2></div></div>
+        <div class="stats" id="impact-stats"></div>
+        <div class="impact-note" id="impact-source">Data source: demonstration content until an Anchor program is configured.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="brand brand-light" href="#home"><img src="assets/logo.svg" alt="" width="40" height="40"><span>FOODBRIDGE</span></a><p>Community-powered food assistance.</p></div>
+      <div><h3>Network</h3><p>Solana Devnet only</p><p>No real-money donations</p></div>
+      <div><h3>Project</h3><a href="docs/PROJECT_OVERVIEW.md">Overview</a><a href="docs/SECURITY.md">Security</a><a href="https://github.com/" rel="noopener">GitHub</a></div>
+    </div>
+  </footer>
+
+  <dialog id="create-dialog" class="dialog">
+    <form id="create-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">Organiser action</p><h2>Create a campaign</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+      <div id="create-errors" class="form-errors" role="alert"></div>
+      <label>Campaign title<input name="title" maxlength="50" required></label>
+      <label>Community location<input name="location" maxlength="40" required></label>
+      <label>Description<textarea name="description" maxlength="500" required></textarea></label>
+      <label>Fundraising target (test SOL)<input name="target" type="number" min="0.001" step="0.001" required></label>
+      <label>Treasury wallet address<input name="treasury" required></label>
+      <p class="form-warning">Never enter a seed phrase or private key. Your wallet will approve the transaction.</p>
+      <div id="create-success" class="transaction-review" role="status" hidden></div>
+      <button class="button button-primary button-full" type="submit">Create on Solana</button>
+    </form>
+  </dialog>
+
+  <dialog id="contribute-dialog" class="dialog">
+    <form id="contribute-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">Devnet contribution</p><h2 id="contribute-title">Contribute</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+      <input type="hidden" name="campaignId">
+      <label>Amount (test SOL)<input name="amount" type="number" min="0.001" step="0.001" required></label>
+      <div id="contribute-review" class="transaction-review"></div>
+      <div id="contribute-success" class="transaction-review" role="status" hidden></div>
+      <div id="contribute-errors" class="form-errors" role="alert"></div>
+      <button class="button button-primary button-full" type="submit">Review &amp; approve</button>
+    </form>
+  </dialog>
+
+  <dialog id="distribution-dialog" class="dialog">
+    <form id="distribution-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">Organiser only</p><h2>Report distribution</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+      <input type="hidden" name="campaignId">
+      <label>Reported packages distributed<input name="packages" type="number" min="1" step="1" required></label>
+      <p class="form-warning">This is the organiser's report, not independent physical verification.</p>
+      <div id="distribution-success" class="transaction-review" role="status" hidden></div>
+      <div id="distribution-errors" class="form-errors" role="alert"></div>
+      <button class="button button-primary button-full" type="submit">Submit update</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

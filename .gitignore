@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+target/
+.anchor/
+.DS_Store
+server/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
